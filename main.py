@@ -1,12 +1,12 @@
 from pyrogram import Client, filters
 import os
 
-API_ID = int(os.environ["API_ID"])
-API_HASH = os.environ["API_HASH"]
-BOT_TOKEN = os.environ["BOT_TOKEN"]
+API_ID = int(os.getenv("API_ID"))
+API_HASH = os.getenv("API_HASH")
+BOT_TOKEN = os.getenv("BOT_TOKEN")
 
 app = Client(
-    "renamebot",
+    "RenameBot",
     api_id=API_ID,
     api_hash=API_HASH,
     bot_token=BOT_TOKEN
@@ -14,6 +14,6 @@ app = Client(
 
 @app.on_message(filters.command("start"))
 async def start(client, message):
-    await message.reply_text("✅ Rename Bot is running successfully!")
+    await message.reply_text("✅ Bot is running!")
 
 app.run()
